@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Candlebird</title>
-  <meta name="description" content="Projects by Candlebird hosted on GitHub Pages.">
+  <meta name="description" content="Projects by Candlebird: games, wedding planning and other small tools.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
   <style>
     :root {
       --bg: #f7f5f2;
-      --card: #ffffff;
       --text: #1f1d1a;
       --muted: #6b665e;
       --border: #e4e0d9;
@@ -18,7 +17,6 @@
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #161514;
-        --card: #201f1d;
         --text: #eeebe6;
         --muted: #a39d93;
         --border: #34322e;
@@ -33,89 +31,109 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
     }
-    main { max-width: 720px; margin: 0 auto; padding: 56px 16px; }
-    h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.01em; }
-    .tagline { margin: 0 0 32px; color: var(--muted); }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    a.card {
-      display: block;
-      padding: 18px 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: inherit;
+    main { max-width: 640px; margin: 0 auto; padding: 64px 20px; }
+    h1 { margin: 0 0 24px; font-size: 2rem; letter-spacing: -0.01em; }
+    h2 { margin: 32px 0 4px; font-size: 1.1rem; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    nav { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
+    nav a {
+      padding: 10px 0;
+      margin-bottom: -1px;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
       text-decoration: none;
-      transition: border-color .15s, transform .15s;
+      white-space: nowrap;
     }
-    a.card:hover, a.card:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
-    .name { font-weight: 600; font-size: 1.1rem; }
-    .name::after { content: " →"; color: var(--accent); }
-    .desc { margin-top: 2px; color: var(--muted); font-size: .95rem; }
-    footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+    nav a:hover { color: var(--text); }
+    nav a[aria-selected="true"] { color: var(--text); font-weight: 600; border-color: var(--accent); }
+    .tabbed h2 { display: none; }
+    .tabbed section { min-height: 350px; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li + li { border-top: 1px solid var(--border); }
+    li a { display: block; padding: 18px 0; color: inherit; text-decoration: none; }
+    .name { display: block; font-weight: 600; font-size: 1.1rem; }
+    li a:hover .name { color: var(--accent); }
+    .desc { display: block; color: var(--muted); font-size: .95rem; }
+    footer { margin-top: 32px; font-size: .85rem; }
     footer a { color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
     <h1>Candlebird</h1>
-    <p class="tagline">Small projects, hosted on GitHub Pages.</p>
-    <ul>
-      <li>
-        <a class="card" href="https://candlebird.github.io/table-layout/">
-          <div class="name">Table Layout</div>
-          <div class="desc">Wedding seating chart planner.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/wedding-timeline/">
-          <div class="name">Wedding Timeline</div>
-          <div class="desc">Wedding day schedule, shareable and filtered by role.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/dance-routine/">
-          <div class="name">Dance Routine</div>
-          <div class="desc">First dance steps on a timeline, synced to the song and a rehearsal video.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/crusade-dataslate/">
-          <div class="name">Crusade Dataslate</div>
-          <div class="desc">Crusade tracker for One Page Rules Grimdark Future.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/painting-backlog/">
-          <div class="name">Painting Backlog</div>
-          <div class="desc">Painting progress for the models in your Crusade forces.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/stamp-studio/">
-          <div class="name">Stamp Studio</div>
-          <div class="desc">Turn photos into painted postage stamps.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/commonplace/">
-          <div class="name">Commonplace</div>
-          <div class="desc">A personal notebook: capture, file, tag and search your notes.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/claude-usage-tracker/">
-          <div class="name">Claude Usage Tracker</div>
-          <div class="desc">Claude Code usage and plan-limit dashboard.</div>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="https://candlebird.github.io/expansion-core/">
-          <div class="name">Expansion Core Wiki</div>
-          <div class="desc">Items and recipes for Expansion Core.</div>
-        </a>
-      </li>
-    </ul>
-    <footer><a href="https://github.com/Candlebird">github.com/Candlebird</a></footer>
+    <nav aria-label="Project groups">
+      <a id="tab-games" href="#games">Games</a>
+      <a id="tab-wedding" href="#wedding">Wedding planning</a>
+      <a id="tab-other" href="#other">Other</a>
+    </nav>
+    <section id="games">
+      <h2>Games</h2>
+      <ul>
+        <li><a href="https://candlebird.github.io/monterasu-reborn/"><span class="name">Monterasu Reborn</span><span class="desc">Our Minecraft modpack: download, install guide and wiki.</span></a></li>
+        <li><a href="https://candlebird.github.io/expansion-core/"><span class="name">Expansion Core Wiki</span><span class="desc">Items and recipes for Expansion Core.</span></a></li>
+        <li><a href="https://candlebird.github.io/crusade-dataslate/"><span class="name">Crusade Dataslate</span><span class="desc">Crusade tracker for One Page Rules Grimdark Future.</span></a></li>
+        <li><a href="https://candlebird.github.io/painting-backlog/"><span class="name">Painting Backlog</span><span class="desc">Painting progress for the models in your Crusade forces.</span></a></li>
+      </ul>
+    </section>
+    <section id="wedding">
+      <h2>Wedding planning</h2>
+      <ul>
+        <li><a href="https://candlebird.github.io/table-layout/"><span class="name">Table Layout</span><span class="desc">Wedding seating chart planner.</span></a></li>
+        <li><a href="https://candlebird.github.io/wedding-timeline/"><span class="name">Wedding Timeline</span><span class="desc">Wedding day schedule, shareable and filtered by role.</span></a></li>
+        <li><a href="https://candlebird.github.io/dance-routine/"><span class="name">Dance Routine</span><span class="desc">First dance steps on a timeline, synced to the song and a rehearsal video.</span></a></li>
+      </ul>
+    </section>
+    <section id="other">
+      <h2>Other</h2>
+      <ul>
+        <li><a href="https://candlebird.github.io/stamp-studio/"><span class="name">Stamp Studio</span><span class="desc">Turn photos into painted postage stamps.</span></a></li>
+        <li><a href="https://candlebird.github.io/commonplace/"><span class="name">Commonplace</span><span class="desc">A personal notebook: capture, file, tag and search your notes.</span></a></li>
+        <li><a href="https://candlebird.github.io/claude-usage-tracker/"><span class="name">Claude Usage Tracker</span><span class="desc">Claude Code usage and plan-limit dashboard.</span></a></li>
+      </ul>
+    </section>
+    <footer><a href="https://github.com/Candlebird">GitHub</a></footer>
   </main>
+  <script>
+    // Without JavaScript the page shows every group, and the tabs work as jump links.
+    const main = document.querySelector('main');
+    const nav = document.querySelector('nav');
+    const tabs = [...nav.children];
+    const panels = tabs.map(t => document.getElementById(t.hash.slice(1)));
+
+    function show(i) {
+      tabs.forEach((t, n) => {
+        t.setAttribute('aria-selected', n === i);
+        t.tabIndex = n === i ? 0 : -1;
+        panels[n].hidden = n !== i;
+      });
+    }
+    function showFromAddress() {
+      show(Math.max(0, tabs.findIndex(t => t.hash === location.hash)));
+    }
+    function select(i) {
+      history.replaceState(null, '', tabs[i].hash);
+      show(i);
+    }
+
+    main.classList.add('tabbed');
+    nav.setAttribute('role', 'tablist');
+    tabs.forEach((t, i) => {
+      t.setAttribute('role', 'tab');
+      t.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', t.id);
+      t.addEventListener('click', e => { e.preventDefault(); select(i); });
+      t.addEventListener('keydown', e => {
+        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined && e.key !== ' ') return;
+        e.preventDefault();
+        const n = next === undefined ? i : (next + tabs.length) % tabs.length;
+        select(n);
+        tabs[n].focus();
+      });
+    });
+    addEventListener('hashchange', showFromAddress);
+    showFromAddress();
+  </script>
 </body>
 </html>
