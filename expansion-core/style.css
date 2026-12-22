@@ -1,16 +1,18 @@
 :root {
-  --bg: #f7f5f2; --card: #ffffff; --text: #1f1d1a; --muted: #6b665e; --border: #e4e0d9; --accent: #c2410c;
-  --c-resource: #8a6a3b; --c-weapon: #b3402a; --c-armor: #3b6a8a; --c-consumable: #3f7d4e; --c-other: #6b5b8a;
+  color-scheme: light dark;
+  --bg: #f5f6fb; --card: #ffffff; --text: #1b2140; --muted: #5a6180; --border: #dcdfeb; --accent: #b8480f; --night: #1a2148;
+  --c-resource: #8a6420; --c-weapon: #b3402a; --c-armor: #2f6690; --c-consumable: #2f7a45; --c-other: #6b5b8a;
+  --c-chassis: #40679e; --c-structure: #7d5a3c; --c-module: #2b7a78;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #161514; --card: #201f1d; --text: #eeebe6; --muted: #a39d93; --border: #34322e; --accent: #fb923c;
-    --c-resource: #9a7a45; --c-weapon: #c4553e; --c-armor: #4f82a5; --c-consumable: #4f9261; --c-other: #7d6ea3; }
+  :root { --bg: #11152b; --card: #1b2140; --text: #eef0fa; --muted: #a7aecb; --border: #313963; --accent: #ffb454; --night: #0c1024;
+    --c-resource: #b58a3c; --c-weapon: #d2654e; --c-armor: #5b93ba; --c-consumable: #57a06b; --c-other: #8d7eb5; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
-main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+main, .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; }
 h1 { margin: 16px 0 4px; font-size: 1.9rem; letter-spacing: -0.01em; }
 h2 { margin: 0; font-size: 1.1rem; }
 h3 { margin: 14px 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
@@ -64,6 +66,9 @@ a.chip:hover { background: var(--bg); color: var(--accent); }
 .t-weapon { background: var(--c-weapon); }
 .t-armor { background: var(--c-armor); }
 .t-consumable { background: var(--c-consumable); }
+.t-chassis { background: var(--c-chassis); }
+.t-structure { background: var(--c-structure); }
+.t-module { background: var(--c-module); }
 .rsec { margin-top: 18px; }
 .rsec > summary h2 { display: inline; font-size: 1.25rem; }
 summary { cursor: pointer; list-style: none; }
@@ -97,3 +102,58 @@ tr:last-child td { border-bottom: 0; }
 td:first-child { white-space: nowrap; }
 .num { text-align: right; white-space: nowrap; }
 [hidden] { display: none !important; }
+
+/* Dusk band at the top of every page */
+.top { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -14 1200 124' preserveAspectRatio='none'%3E%3Cpath d='M0 32C150-16 270-4 400 22S690-24 830 2s250 6 370-22v130H0Z' fill='%235a4a80' opacity='.55'/%3E%3Cpath d='M0 70c130-34 250-30 390-8s260-34 420-12 260 12 390-12v72H0Z' fill='%23372f63'/%3E%3Cpath d='M0 96c200-22 380-8 560-6s420-22 640-4v24H0Z' fill='%23221f4a'/%3E%3C/svg%3E") bottom / 100% var(--hills, 44px) no-repeat, linear-gradient(#1a2148, #3d3b78); color: #fff; }
+.top .wrap { padding-top: 16px; padding-bottom: 56px; }
+.top nav a { color: #d5daf2; padding: 6px 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { color: #fff; }
+.top nav a[aria-current] { color: #fff; border-color: #ffb454; }
+.top h1 { margin: 28px 0 6px; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -.02em; }
+.top .lead { margin: 0; max-width: 46ch; color: #d5daf2; font-size: 1.05rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.top a:focus-visible { outline-color: #ffb454; }
+
+/* Front page */
+[data-page="home"] { --hills: 100px; }
+.art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.art img { display: block; width: 100%; height: auto; mix-blend-mode: screen; filter: contrast(1.2); }
+.cards { grid-template-columns: minmax(0, 1fr); }
+[data-page="home"] .cards { gap: 16px; }
+[data-page="home"] .card { height: 100%; padding: 20px; border-radius: 16px; }
+.name { font-size: 1.3rem; }
+.pics { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--muted); font-size: 1.3rem; }
+.pics img { flex: 0 1 72px; width: 72px; height: auto; min-width: 0; border-radius: 12px; background: #0b0d18; }
+a.card.link:hover { box-shadow: 0 6px 20px rgb(20 26 60 / .12); }
+
+/* Lists */
+.tools { position: sticky; top: 0; z-index: 2; margin: 0; padding: 10px 0; background: var(--bg); flex-wrap: nowrap; }
+.tools input { flex: 1 1 0; }
+.tools select { flex: 0 1 200px; }
+.item, .recipe { scroll-margin-top: 76px; }
+#list { align-items: start; }
+.item { padding: 12px 14px; }
+.item header { gap: 14px; }
+.item header p::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--c-other); }
+.item[data-type="Resource"] header p::before { background: var(--c-resource); }
+.item[data-type="Weapon"] header p::before { background: var(--c-weapon); }
+.item[data-type="Armor"] header p::before { background: var(--c-armor); }
+.item[data-type="Consumable"] header p::before { background: var(--c-consumable); }
+.ico { background: #0b0d18; }
+.ico.l, .ph.l { width: 72px; height: 72px; border-radius: 12px; }
+.ico.m, .ph.m { width: 48px; height: 48px; border-radius: 9px; }
+.item:hover, .recipe:hover { border-color: var(--accent); }
+.rlist { align-items: start; }
+.recipe > summary .chip { gap: 12px; font-weight: 600; }
+.recipe .needs { border-top: 1px solid var(--border); margin-top: 8px; }
+@media (min-width: 720px) {
+  .cards, .rlist { grid-template-columns: 1fr 1fr; }
+  [data-page="items"] #list { grid-template-columns: 1fr 1fr; }
+  [data-page="home"] .top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; padding-bottom: 56px; }
+  [data-page="home"] .top nav { grid-column: 1 / -1; }
+  [data-page="home"] .top .text { align-self: center; }
+  [data-page="home"] .art { margin-top: 24px; }
+}
+@media (min-width: 1000px) { [data-page="items"] #list { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 719px) { .art { margin-top: 20px; } .tools select { flex-basis: 130px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

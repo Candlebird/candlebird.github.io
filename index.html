@@ -8,19 +8,24 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
   <style>
     :root {
-      --bg: #f7f5f2;
-      --text: #1f1d1a;
-      --muted: #6b665e;
-      --border: #e4e0d9;
-      --accent: #c2410c;
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #1b2140;
+      --muted: #5a6180;
+      --border: #dcdfeb;
+      --accent: #b8480f;
+      --night: #1a2148;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #161514;
-        --text: #eeebe6;
-        --muted: #a39d93;
-        --border: #34322e;
-        --accent: #fb923c;
+        --bg: #11152b;
+        --card: #1b2140;
+        --text: #eef0fa;
+        --muted: #a7aecb;
+        --border: #313963;
+        --accent: #ffb454;
+        --night: #0c1024;
       }
     }
     * { box-sizing: border-box; }
@@ -31,36 +36,106 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
     }
-    main { max-width: 640px; margin: 0 auto; padding: 64px 20px; }
-    h1 { margin: 0 0 24px; font-size: 2rem; letter-spacing: -0.01em; }
-    h2 { margin: 32px 0 4px; font-size: 1.1rem; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-    nav { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
+    header { position: relative; height: clamp(250px, 34vw, 340px); overflow: hidden; background: var(--night); }
+    header svg { position: absolute; display: block; }
+    .sky { inset: 0; width: 100%; height: 100%; }
+    .bird { right: max(0px, calc(50% - 500px)); bottom: 0; height: 94%; overflow: visible; }
+    .title { position: relative; max-width: 960px; margin: 0 auto; padding: clamp(32px, 7vw, 92px) 20px 0; color: #fff; }
+    h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
+    .title p { margin: 10px 0 0; max-width: 30ch; color: #d5daf2; font-size: 1.1rem; line-height: 1.4; }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 20px 48px; }
+    h2 { margin: 32px 0 12px; font-size: 1.3rem; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    nav { display: flex; gap: clamp(18px, 5vw, 32px); margin-bottom: 24px; border-bottom: 1px solid var(--border); }
     nav a {
-      padding: 10px 0;
+      padding: 12px 0;
       margin-bottom: -1px;
-      border-bottom: 2px solid transparent;
+      border-bottom: 3px solid transparent;
       color: var(--muted);
+      font-size: 1.05rem;
       text-decoration: none;
       white-space: nowrap;
     }
     nav a:hover { color: var(--text); }
     nav a[aria-selected="true"] { color: var(--text); font-weight: 600; border-color: var(--accent); }
     .tabbed h2 { display: none; }
-    .tabbed section { min-height: 350px; }
-    ul { list-style: none; margin: 0; padding: 0; }
-    li + li { border-top: 1px solid var(--border); }
-    li a { display: block; padding: 18px 0; color: inherit; text-decoration: none; }
-    .name { display: block; font-weight: 600; font-size: 1.1rem; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    li a {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 0 18px;
+      align-items: center;
+      height: 100%;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    li a:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgb(20 26 60 / .12); }
+    li svg { display: block; width: 72px; height: 72px; border-radius: 14px; }
+    .name { display: block; font-weight: 650; font-size: 1.15rem; line-height: 1.3; }
     li a:hover .name { color: var(--accent); }
-    .desc { display: block; color: var(--muted); font-size: .95rem; }
-    footer { margin-top: 32px; font-size: .85rem; }
+    .desc { display: block; margin-top: 3px; color: var(--muted); font-size: .95rem; line-height: 1.4; }
+    footer { margin-top: 36px; font-size: .9rem; }
     footer a { color: var(--muted); }
+    @media (min-width: 720px) {
+      ul { grid-template-columns: 1fr 1fr; }
+      .tabbed section { min-height: 240px; }
+    }
+    @media (max-width: 560px) {
+      header { height: 300px; }
+      .bird { right: -16px; height: 66%; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
+  <header>
+    <svg class="sky" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2148"/><stop offset=".6" stop-color="#3d3b78"/><stop offset="1" stop-color="#8d5583"/></linearGradient>
+      </defs>
+      <rect width="1200" height="340" fill="url(#dusk)"/>
+      <g fill="#fff"><circle cx="90" cy="42" r="1.6"/><circle cx="215" cy="24" r="1.1"/><circle cx="330" cy="66" r="1.4"/><circle cx="455" cy="30" r="1.8"/><circle cx="560" cy="92" r="1.2"/><circle cx="640" cy="38" r="1.5"/><circle cx="742" cy="70" r="1.1"/><circle cx="1010" cy="34" r="1.7"/><circle cx="1105" cy="78" r="1.3"/><circle cx="1160" cy="28" r="1.2"/></g>
+      <path d="M0 262C150 214 270 226 400 252S690 206 830 232s250 6 370-22v130H0Z" fill="#5a4a80"/>
+      <path d="M0 300c130-34 250-30 390-8s260-34 420-12 260 12 390-12v72H0Z" fill="#372f63"/>
+      <path d="M0 326c200-22 380-8 560-6s420-22 640-4v24H0Z" fill="#221f4a"/>
+    </svg>
+    <svg class="bird" viewBox="0 0 360 300" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".4" stop-color="#ffb454" stop-opacity=".25"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#d9c6b4"/><stop offset="1" stop-color="#fff6e3"/></linearGradient>
+        <clipPath id="body"><path d="M130 128c0-38 27-62 60-62 32 0 49 21 58 46 12 28 46 46 92 88-30 4-60 4-84 0-20 26-56 34-84 22-28-13-42-52-42-94Z"/></clipPath>
+      </defs>
+      <circle cx="72" cy="128" r="128" fill="url(#glow)"/>
+      <path d="M900 226C700 226 480 232 360 240c-80 14-190 0-344 18 120 6 250 10 344 4 140-4 340-4 540 4Z" fill="#171536"/>
+      <path d="M262 250c22 16 34 30 58 40-14-18-24-30-32-44Z" fill="#171536"/>
+      <path d="M56 176h34v78H56Z" fill="url(#wax)"/>
+      <path d="M56 176c6-5 28-5 34 0v16c0 7-8 7-8 0 0-6-7-6-7 1v11c0 7-8 7-8 0v-12c0-6-11-4-11-16Z" fill="#fff6e3"/>
+      <path d="M73 178v-14" stroke="#3a2c3c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M73 96c19 28 23 40 17 56-6 16-28 16-34 0-6-16 5-30 17-56Z" fill="#ff9d3c"/>
+      <path d="M73 124c9 14 11 22 8 30-3 9-13 9-16 0-3-8 2-17 8-30Z" fill="#fff1b8"/>
+      <g clip-path="url(#body)">
+        <path d="M120 50h230v190H120Z" fill="#4d74b8"/>
+        <path d="M120 128c22-8 46 4 58 28 11 24 6 52-10 74h-48Z" fill="#f0835a"/>
+        <path d="M120 128c12-3 24 2 32 12-2 34-8 60-4 90h-28Z" fill="#ffab75"/>
+        <path d="M186 60c40 10 50 44 74 70 24 24 56 44 90 72V50Z" fill="#355796"/>
+      </g>
+      <path d="M190 138c36-8 66 10 104 46-42 14-96 8-104-46Z" fill="#263f77"/>
+      <path d="M204 146c26 2 46 14 70 34M208 160c18 4 30 10 44 20" fill="none" stroke="#4d74b8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M133 108l-27 11 26 11Z" fill="#ffc35c"/>
+      <circle cx="163" cy="105" r="8" fill="#14152f"/><circle cx="160" cy="102" r="2.6" fill="#fff"/>
+      <path d="M186 222v24m-8 2h16M212 220v24m-8 2h16" stroke="#ffc35c" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="title">
+      <h1>Candlebird</h1>
+      <p>Games, wedding planning and other small tools.</p>
+    </div>
+  </header>
   <main>
-    <h1>Candlebird</h1>
     <nav aria-label="Project groups">
       <a id="tab-games" href="#games">Games</a>
       <a id="tab-wedding" href="#wedding">Wedding planning</a>
@@ -69,26 +144,46 @@
     <section id="games">
       <h2>Games</h2>
       <ul>
-        <li><a href="https://candlebird.github.io/monterasu-reborn/"><span class="name">Monterasu Reborn</span><span class="desc">Our Minecraft modpack: download, install guide and wiki.</span></a></li>
-        <li><a href="https://candlebird.github.io/expansion-core/"><span class="name">Expansion Core Wiki</span><span class="desc">Items and recipes for Expansion Core.</span></a></li>
-        <li><a href="https://candlebird.github.io/crusade-dataslate/"><span class="name">Crusade Dataslate</span><span class="desc">Crusade tracker for One Page Rules Grimdark Future.</span></a></li>
-        <li><a href="https://candlebird.github.io/painting-backlog/"><span class="name">Painting Backlog</span><span class="desc">Painting progress for the models in your Crusade forces.</span></a></li>
+        <li><a href="https://candlebird.github.io/monterasu-reborn/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#2f7d6b"/><path d="M36 14 57 26 36 38 15 26Z" fill="#a5dc86"/><path d="M15 26 36 38v22L15 48Z" fill="#8a5a3c"/><path d="M57 26 36 38v22l21-12Z" fill="#6a4230"/><path d="m15 26 21 12v7l-6-3v4l-7-4v-5l-8-4ZM57 26 36 38v7l7-4v5l7-5v-5l7-4Z" fill="#6fb65a"/></svg>
+          <span><span class="name">Monterasu Reborn</span><span class="desc">Our Minecraft modpack: download, install guide and wiki.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/expansion-core/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#2b3350"/><path d="M36 12v9" stroke="#ffb454" stroke-width="3"/><circle cx="36" cy="12" r="4" fill="#ffb454"/><rect x="16" y="21" width="40" height="28" rx="8" fill="#c9d2ea"/><rect x="22" y="28" width="28" height="13" rx="6.5" fill="#1a2148"/><circle cx="30" cy="34.5" r="3.5" fill="#6fe3ff"/><circle cx="42" cy="34.5" r="3.5" fill="#6fe3ff"/><rect x="13" y="52" width="46" height="11" rx="5.5" fill="#8390b5"/><g fill="#2b3350"><circle cx="21" cy="57.5" r="2.5"/><circle cx="31" cy="57.5" r="2.5"/><circle cx="41" cy="57.5" r="2.5"/><circle cx="51" cy="57.5" r="2.5"/></g></svg>
+          <span><span class="name">Expansion Core Wiki</span><span class="desc">Items and recipes for Expansion Core.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/crusade-dataslate/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#8c2f39"/><path d="M36 12 56 19v17c0 13-9 21-20 25-11-4-20-12-20-25V19Z" fill="#f3d9a4"/><path d="M36 12v49c-11-4-20-12-20-25V19Z" fill="#fff1cf"/><path d="M36 22v28M27 32h18" stroke="#8c2f39" stroke-width="6"/></svg>
+          <span><span class="name">Crusade Dataslate</span><span class="desc">Crusade tracker for One Page Rules Grimdark Future.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/painting-backlog/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#e39a2d"/><path d="M35 16c14 0 24 8 24 19 0 8-6 10-12 9-5-1-8 2-6 7 1 4-2 6-7 6-13 0-21-9-21-20 0-12 9-21 22-21Z" fill="#fff4dc"/><circle cx="25" cy="31" r="4.5" fill="#c8374a"/><circle cx="36" cy="25" r="4.5" fill="#2f7d6b"/><circle cx="48" cy="31" r="4.5" fill="#355796"/><circle cx="24" cy="43" r="4.5" fill="#6b4a92"/></svg>
+          <span><span class="name">Painting Backlog</span><span class="desc">Painting progress for the models in your Crusade forces.</span></span></a></li>
       </ul>
     </section>
     <section id="wedding">
       <h2>Wedding planning</h2>
       <ul>
-        <li><a href="https://candlebird.github.io/table-layout/"><span class="name">Table Layout</span><span class="desc">Wedding seating chart planner.</span></a></li>
-        <li><a href="https://candlebird.github.io/wedding-timeline/"><span class="name">Wedding Timeline</span><span class="desc">Wedding day schedule, shareable and filtered by role.</span></a></li>
-        <li><a href="https://candlebird.github.io/dance-routine/"><span class="name">Dance Routine</span><span class="desc">First dance steps on a timeline, synced to the song and a rehearsal video.</span></a></li>
+        <li><a href="https://candlebird.github.io/table-layout/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#c96480"/><circle cx="36" cy="36" r="15" fill="#fff"/><circle cx="36" cy="36" r="6" fill="#f6b8c6"/><g fill="#ffdbe3"><circle cx="36" cy="13" r="5"/><circle cx="36" cy="59" r="5"/><circle cx="16" cy="24.5" r="5"/><circle cx="56" cy="24.5" r="5"/><circle cx="16" cy="47.5" r="5"/><circle cx="56" cy="47.5" r="5"/></g></svg>
+          <span><span class="name">Table Layout</span><span class="desc">Wedding seating chart planner.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/wedding-timeline/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#5b6fb5"/><circle cx="36" cy="36" r="22" fill="#fff"/><path d="M36 22v14l10 7" fill="none" stroke="#2c3a72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="36" r="3" fill="#e2627f"/></svg>
+          <span><span class="name">Wedding Timeline</span><span class="desc">Wedding day schedule, shareable and filtered by role.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/dance-routine/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#6b4a92"/><path d="M29 50V20l25-6v30" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M29 29l25-6v-9l-25 6Z" fill="#fff"/><ellipse cx="22.5" cy="51" rx="8.5" ry="6.5" fill="#ffc35c"/><ellipse cx="47.5" cy="45" rx="8.5" ry="6.5" fill="#ffc35c"/></svg>
+          <span><span class="name">Dance Routine</span><span class="desc">First dance steps on a timeline, synced to the song and a rehearsal video.</span></span></a></li>
       </ul>
     </section>
     <section id="other">
       <h2>Other</h2>
       <ul>
-        <li><a href="https://candlebird.github.io/stamp-studio/"><span class="name">Stamp Studio</span><span class="desc">Turn photos into painted postage stamps.</span></a></li>
-        <li><a href="https://candlebird.github.io/commonplace/"><span class="name">Commonplace</span><span class="desc">A personal notebook: capture, file, tag and search your notes.</span></a></li>
-        <li><a href="https://candlebird.github.io/claude-usage-tracker/"><span class="name">Claude Usage Tracker</span><span class="desc">Claude Code usage and plan-limit dashboard.</span></a></li>
+        <li><a href="https://candlebird.github.io/stamp-studio/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#2d6f9e"/><rect x="16" y="12" width="40" height="48" fill="#fff" stroke="#fff" stroke-width="6" stroke-dasharray="0 8" stroke-linecap="round"/><rect x="21" y="17" width="30" height="38" fill="#a9dcf0"/><circle cx="42" cy="27" r="5" fill="#ffc35c"/><path d="M21 46l10-13 8 9 5-5 7 8v10H21Z" fill="#2f7d6b"/></svg>
+          <span><span class="name">Stamp Studio</span><span class="desc">Turn photos into painted postage stamps.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/commonplace/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#b5573a"/><rect x="17" y="12" width="38" height="48" rx="5" fill="#fff4dc"/><path d="M17 17a5 5 0 0 1 5-5h4v48h-4a5 5 0 0 1-5-5Z" fill="#5f2a1e"/><path d="M33 25h15M33 33h15M33 41h9" stroke="#b5573a" stroke-width="3" stroke-linecap="round"/><path d="M43 12h7v15l-3.5-3-3.5 3Z" fill="#355796"/></svg>
+          <span><span class="name">Commonplace</span><span class="desc">A personal notebook: capture, file, tag and search your notes.</span></span></a></li>
+        <li><a href="https://candlebird.github.io/claude-usage-tracker/">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#3a4256"/><path d="M14 58h44" stroke="#c9d2ea" stroke-width="3" stroke-linecap="round"/><rect x="18" y="38" width="9" height="17" rx="2" fill="#8fb4ff"/><rect x="31.5" y="27" width="9" height="28" rx="2" fill="#8fb4ff"/><rect x="45" y="15" width="9" height="40" rx="2" fill="#ffb454"/></svg>
+          <span><span class="name">Claude Usage Tracker</span><span class="desc">Claude Code usage and plan-limit dashboard.</span></span></a></li>
       </ul>
     </section>
     <footer><a href="https://github.com/Candlebird">GitHub</a></footer>
@@ -96,7 +191,7 @@
   <script>
     // Without JavaScript the page shows every group, and the tabs work as jump links.
     const main = document.querySelector('main');
-    const nav = document.querySelector('nav');
+    const nav = main.querySelector('nav');
     const tabs = [...nav.children];
     const panels = tabs.map(t => document.getElementById(t.hash.slice(1)));
 
