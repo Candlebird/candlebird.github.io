@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Candlebird</title>
   <meta name="description" content="Projects by Candlebird: games, wedding planning and other small tools.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕯️</text></svg>">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Candlebird">
+  <meta property="og:title" content="Candlebird">
+  <meta property="og:description" content="Games, wedding planning and other small tools.">
+  <meta property="og:url" content="https://candlebird.github.io/">
+  <meta property="og:image" content="https://candlebird.github.io/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Candlebird logo and name over an evening sky">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
     :root {
       color-scheme: light dark;
@@ -16,6 +27,8 @@
       --border: #dcdfeb;
       --accent: #b8480f;
       --night: #1a2148;
+      --live: #17614f; --live-bg: #dcf1e9;
+      --dev: #85400c; --dev-bg: #fdebd3;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -26,6 +39,8 @@
         --border: #313963;
         --accent: #ffb454;
         --night: #0c1024;
+        --live: #9fe3cc; --live-bg: #1c4543;
+        --dev: #ffcf8f; --dev-bg: #4d3a35;
       }
     }
     * { box-sizing: border-box; }
@@ -79,6 +94,8 @@
     li svg { display: block; width: 72px; height: 72px; border-radius: 14px; }
     .name { display: block; font-weight: 650; font-size: 1.15rem; line-height: 1.3; }
     li a:hover .name { color: var(--accent); }
+    .tag { display: inline-block; margin-left: 4px; padding: 1px 9px; border-radius: 99px; background: var(--live-bg); color: var(--live); font-size: .78rem; font-weight: 600; line-height: 1.5; vertical-align: 2px; white-space: nowrap; }
+    .tag.dev { background: var(--dev-bg); color: var(--dev); }
     .desc { display: block; margin-top: 3px; color: var(--muted); font-size: .95rem; line-height: 1.4; }
     footer { margin-top: 36px; font-size: .9rem; }
     footer a { color: var(--muted); }
@@ -121,16 +138,16 @@
       <ul>
         <li><a href="https://candlebird.github.io/monterasu-reborn/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#2f7d6b"/><path d="M36 14 57 26 36 38 15 26Z" fill="#a5dc86"/><path d="M15 26 36 38v22L15 48Z" fill="#8a5a3c"/><path d="M57 26 36 38v22l21-12Z" fill="#6a4230"/><path d="m15 26 21 12v7l-6-3v4l-7-4v-5l-8-4ZM57 26 36 38v7l7-4v5l7-5v-5l7-4Z" fill="#6fb65a"/></svg>
-          <span><span class="name">Monterasu Reborn</span><span class="desc">Our Minecraft modpack: download, install guide and wiki.</span></span></a></li>
+          <span><span class="name">Monterasu Reborn <span class="tag" id="monterasu-version">Live</span></span><span class="desc">Our Minecraft modpack: download, install guide and wiki.</span></span></a></li>
         <li><a href="https://candlebird.github.io/expansion-core/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#2b3350"/><path d="M36 12v9" stroke="#ffb454" stroke-width="3"/><circle cx="36" cy="12" r="4" fill="#ffb454"/><rect x="16" y="21" width="40" height="28" rx="8" fill="#c9d2ea"/><rect x="22" y="28" width="28" height="13" rx="6.5" fill="#1a2148"/><circle cx="30" cy="34.5" r="3.5" fill="#6fe3ff"/><circle cx="42" cy="34.5" r="3.5" fill="#6fe3ff"/><rect x="13" y="52" width="46" height="11" rx="5.5" fill="#8390b5"/><g fill="#2b3350"><circle cx="21" cy="57.5" r="2.5"/><circle cx="31" cy="57.5" r="2.5"/><circle cx="41" cy="57.5" r="2.5"/><circle cx="51" cy="57.5" r="2.5"/></g></svg>
-          <span><span class="name">Expansion Core Wiki</span><span class="desc">Items and recipes for Expansion Core.</span></span></a></li>
+          <span><span class="name">Expansion Core Wiki <span class="tag dev">In development</span></span><span class="desc">Items and recipes for Expansion Core.</span></span></a></li>
         <li><a href="https://candlebird.github.io/crusade-dataslate/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#8c2f39"/><path d="M36 12 56 19v17c0 13-9 21-20 25-11-4-20-12-20-25V19Z" fill="#f3d9a4"/><path d="M36 12v49c-11-4-20-12-20-25V19Z" fill="#fff1cf"/><path d="M36 22v28M27 32h18" stroke="#8c2f39" stroke-width="6"/></svg>
-          <span><span class="name">Crusade Dataslate</span><span class="desc">Crusade tracker for One Page Rules Grimdark Future.</span></span></a></li>
+          <span><span class="name">Crusade Dataslate <span class="tag">Live</span></span><span class="desc">Crusade tracker for One Page Rules Grimdark Future.</span></span></a></li>
         <li><a href="https://candlebird.github.io/painting-backlog/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#e39a2d"/><path d="M35 16c14 0 24 8 24 19 0 8-6 10-12 9-5-1-8 2-6 7 1 4-2 6-7 6-13 0-21-9-21-20 0-12 9-21 22-21Z" fill="#fff4dc"/><circle cx="25" cy="31" r="4.5" fill="#c8374a"/><circle cx="36" cy="25" r="4.5" fill="#2f7d6b"/><circle cx="48" cy="31" r="4.5" fill="#355796"/><circle cx="24" cy="43" r="4.5" fill="#6b4a92"/></svg>
-          <span><span class="name">Painting Backlog</span><span class="desc">Painting progress for the models in your Crusade forces.</span></span></a></li>
+          <span><span class="name">Painting Backlog <span class="tag">Live</span></span><span class="desc">Painting progress for the models in your Crusade forces.</span></span></a></li>
       </ul>
     </section>
     <section id="wedding">
@@ -138,13 +155,13 @@
       <ul>
         <li><a href="https://candlebird.github.io/table-layout/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#c96480"/><circle cx="36" cy="36" r="15" fill="#fff"/><circle cx="36" cy="36" r="6" fill="#f6b8c6"/><g fill="#ffdbe3"><circle cx="36" cy="13" r="5"/><circle cx="36" cy="59" r="5"/><circle cx="16" cy="24.5" r="5"/><circle cx="56" cy="24.5" r="5"/><circle cx="16" cy="47.5" r="5"/><circle cx="56" cy="47.5" r="5"/></g></svg>
-          <span><span class="name">Table Layout</span><span class="desc">Wedding seating chart planner.</span></span></a></li>
+          <span><span class="name">Table Layout <span class="tag">Live</span></span><span class="desc">Wedding seating chart planner.</span></span></a></li>
         <li><a href="https://candlebird.github.io/wedding-timeline/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#5b6fb5"/><circle cx="36" cy="36" r="22" fill="#fff"/><path d="M36 22v14l10 7" fill="none" stroke="#2c3a72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="36" r="3" fill="#e2627f"/></svg>
-          <span><span class="name">Wedding Timeline</span><span class="desc">Wedding day schedule, shareable and filtered by role.</span></span></a></li>
+          <span><span class="name">Wedding Timeline <span class="tag">Live</span></span><span class="desc">Wedding day schedule, shareable and filtered by role.</span></span></a></li>
         <li><a href="https://candlebird.github.io/dance-routine/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#6b4a92"/><path d="M29 50V20l25-6v30" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M29 29l25-6v-9l-25 6Z" fill="#fff"/><ellipse cx="22.5" cy="51" rx="8.5" ry="6.5" fill="#ffc35c"/><ellipse cx="47.5" cy="45" rx="8.5" ry="6.5" fill="#ffc35c"/></svg>
-          <span><span class="name">Dance Routine</span><span class="desc">First dance steps on a timeline, synced to the song and a rehearsal video.</span></span></a></li>
+          <span><span class="name">Dance Routine <span class="tag">Live</span></span><span class="desc">First dance steps on a timeline, synced to the song and a rehearsal video.</span></span></a></li>
       </ul>
     </section>
     <section id="other">
@@ -152,13 +169,13 @@
       <ul>
         <li><a href="https://candlebird.github.io/stamp-studio/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#2d6f9e"/><rect x="16" y="12" width="40" height="48" fill="#fff" stroke="#fff" stroke-width="6" stroke-dasharray="0 8" stroke-linecap="round"/><rect x="21" y="17" width="30" height="38" fill="#a9dcf0"/><circle cx="42" cy="27" r="5" fill="#ffc35c"/><path d="M21 46l10-13 8 9 5-5 7 8v10H21Z" fill="#2f7d6b"/></svg>
-          <span><span class="name">Stamp Studio</span><span class="desc">Turn photos into painted postage stamps.</span></span></a></li>
+          <span><span class="name">Stamp Studio <span class="tag">Live</span></span><span class="desc">Turn photos into painted postage stamps.</span></span></a></li>
         <li><a href="https://candlebird.github.io/commonplace/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#b5573a"/><rect x="17" y="12" width="38" height="48" rx="5" fill="#fff4dc"/><path d="M17 17a5 5 0 0 1 5-5h4v48h-4a5 5 0 0 1-5-5Z" fill="#5f2a1e"/><path d="M33 25h15M33 33h15M33 41h9" stroke="#b5573a" stroke-width="3" stroke-linecap="round"/><path d="M43 12h7v15l-3.5-3-3.5 3Z" fill="#355796"/></svg>
-          <span><span class="name">Commonplace</span><span class="desc">A personal notebook: capture, file, tag and search your notes.</span></span></a></li>
+          <span><span class="name">Commonplace <span class="tag">Live</span></span><span class="desc">A personal notebook: capture, file, tag and search your notes.</span></span></a></li>
         <li><a href="https://candlebird.github.io/claude-usage-tracker/">
           <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M0 0h72v72H0Z" fill="#3a4256"/><path d="M14 58h44" stroke="#c9d2ea" stroke-width="3" stroke-linecap="round"/><rect x="18" y="38" width="9" height="17" rx="2" fill="#8fb4ff"/><rect x="31.5" y="27" width="9" height="28" rx="2" fill="#8fb4ff"/><rect x="45" y="15" width="9" height="40" rx="2" fill="#ffb454"/></svg>
-          <span><span class="name">Claude Usage Tracker</span><span class="desc">Claude Code usage and plan-limit dashboard.</span></span></a></li>
+          <span><span class="name">Claude Usage Tracker <span class="tag">Live</span></span><span class="desc">Claude Code usage and plan-limit dashboard.</span></span></a></li>
       </ul>
     </section>
     <footer><a href="https://github.com/Candlebird">GitHub</a></footer>
@@ -204,6 +221,12 @@
     });
     addEventListener('hashchange', showFromAddress);
     showFromAddress();
+
+    // The modpack's tag shows its newest release. It stays "Live" if GitHub can't be reached.
+    fetch('https://api.github.com/repos/Candlebird/monterasu-reborn/releases/latest')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(rel => { document.getElementById('monterasu-version').textContent = 'Version ' + rel.tag_name.replace(/^v/, ''); })
+      .catch(() => {});
   </script>
 </body>
 </html>
