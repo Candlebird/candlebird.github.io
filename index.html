@@ -36,11 +36,11 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
     }
-    header { position: relative; height: clamp(250px, 34vw, 340px); overflow: hidden; background: var(--night); }
+    header { position: relative; height: clamp(220px, 25vw, 270px); overflow: hidden; background: var(--night); }
     header svg { position: absolute; display: block; }
     .sky { inset: 0; width: 100%; height: 100%; }
-    .bird { right: max(0px, calc(50% - 500px)); bottom: 0; height: 94%; overflow: visible; }
-    .title { position: relative; max-width: 960px; margin: 0 auto; padding: clamp(32px, 7vw, 92px) 20px 0; color: #fff; }
+    .stars { inset: 0; width: 100%; height: 120px; }
+    .title { position: relative; max-width: 960px; margin: 0 auto; padding: clamp(40px, 5vw, 60px) 20px 0; color: #fff; }
     h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
     .title p { margin: 10px 0 0; max-width: 30ch; color: #d5daf2; font-size: 1.1rem; line-height: 1.4; }
     main { max-width: 960px; margin: 0 auto; padding: 20px 20px 48px; }
@@ -85,10 +85,6 @@
       ul { grid-template-columns: 1fr 1fr; }
       .tabbed section { min-height: 240px; }
     }
-    @media (max-width: 560px) {
-      header { height: 300px; }
-      .bird { right: -16px; height: 66%; }
-    }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -99,37 +95,11 @@
         <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2148"/><stop offset=".6" stop-color="#3d3b78"/><stop offset="1" stop-color="#8d5583"/></linearGradient>
       </defs>
       <rect width="1200" height="340" fill="url(#dusk)"/>
-      <g fill="#fff"><circle cx="90" cy="42" r="1.6"/><circle cx="215" cy="24" r="1.1"/><circle cx="330" cy="66" r="1.4"/><circle cx="455" cy="30" r="1.8"/><circle cx="560" cy="92" r="1.2"/><circle cx="640" cy="38" r="1.5"/><circle cx="742" cy="70" r="1.1"/><circle cx="1010" cy="34" r="1.7"/><circle cx="1105" cy="78" r="1.3"/><circle cx="1160" cy="28" r="1.2"/></g>
       <path d="M0 262C150 214 270 226 400 252S690 206 830 232s250 6 370-22v130H0Z" fill="#5a4a80"/>
       <path d="M0 300c130-34 250-30 390-8s260-34 420-12 260 12 390-12v72H0Z" fill="#372f63"/>
       <path d="M0 326c200-22 380-8 560-6s420-22 640-4v24H0Z" fill="#221f4a"/>
     </svg>
-    <svg class="bird" viewBox="0 0 360 300" aria-hidden="true">
-      <defs>
-        <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".4" stop-color="#ffb454" stop-opacity=".25"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
-        <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#d9c6b4"/><stop offset="1" stop-color="#fff6e3"/></linearGradient>
-        <clipPath id="body"><path d="M130 128c0-38 27-62 60-62 32 0 49 21 58 46 12 28 46 46 92 88-30 4-60 4-84 0-20 26-56 34-84 22-28-13-42-52-42-94Z"/></clipPath>
-      </defs>
-      <circle cx="72" cy="128" r="128" fill="url(#glow)"/>
-      <path d="M900 226C700 226 480 232 360 240c-80 14-190 0-344 18 120 6 250 10 344 4 140-4 340-4 540 4Z" fill="#171536"/>
-      <path d="M262 250c22 16 34 30 58 40-14-18-24-30-32-44Z" fill="#171536"/>
-      <path d="M56 176h34v78H56Z" fill="url(#wax)"/>
-      <path d="M56 176c6-5 28-5 34 0v16c0 7-8 7-8 0 0-6-7-6-7 1v11c0 7-8 7-8 0v-12c0-6-11-4-11-16Z" fill="#fff6e3"/>
-      <path d="M73 178v-14" stroke="#3a2c3c" stroke-width="3" stroke-linecap="round"/>
-      <path d="M73 96c19 28 23 40 17 56-6 16-28 16-34 0-6-16 5-30 17-56Z" fill="#ff9d3c"/>
-      <path d="M73 124c9 14 11 22 8 30-3 9-13 9-16 0-3-8 2-17 8-30Z" fill="#fff1b8"/>
-      <g clip-path="url(#body)">
-        <path d="M120 50h230v190H120Z" fill="#4d74b8"/>
-        <path d="M120 128c22-8 46 4 58 28 11 24 6 52-10 74h-48Z" fill="#f0835a"/>
-        <path d="M120 128c12-3 24 2 32 12-2 34-8 60-4 90h-28Z" fill="#ffab75"/>
-        <path d="M186 60c40 10 50 44 74 70 24 24 56 44 90 72V50Z" fill="#355796"/>
-      </g>
-      <path d="M190 138c36-8 66 10 104 46-42 14-96 8-104-46Z" fill="#263f77"/>
-      <path d="M204 146c26 2 46 14 70 34M208 160c18 4 30 10 44 20" fill="none" stroke="#4d74b8" stroke-width="3" stroke-linecap="round"/>
-      <path d="M133 108l-27 11 26 11Z" fill="#ffc35c"/>
-      <circle cx="163" cy="105" r="8" fill="#14152f"/><circle cx="160" cy="102" r="2.6" fill="#fff"/>
-      <path d="M186 222v24m-8 2h16M212 220v24m-8 2h16" stroke="#ffc35c" stroke-width="5" stroke-linecap="round" fill="none"/>
-    </svg>
+    <svg class="stars" fill="#fff" aria-hidden="true"><circle cx="7.5%" cy="26" r="1.6"/><circle cx="18%" cy="20" r="1.1"/><circle cx="27.5%" cy="38" r="1.4"/><circle cx="38%" cy="28" r="1.8"/><circle cx="58%" cy="80" r="1.2"/><circle cx="53%" cy="36" r="1.5"/><circle cx="66%" cy="62" r="1.1"/><circle cx="84%" cy="34" r="1.7"/><circle cx="92%" cy="78" r="1.3"/><circle cx="97%" cy="28" r="1.2"/><circle cx="88%" cy="96" r="1.3"/></svg>
     <div class="title">
       <h1>Candlebird</h1>
       <p>Games, wedding planning and other small tools.</p>
